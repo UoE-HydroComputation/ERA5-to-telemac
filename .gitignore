@@ -5,3 +5,5 @@ data/
 *.nc4
 *.zip
 *.slf
+!/examples/NorthAtlantic_Sphere.slf
+!/examples/Regional_UTM.slf

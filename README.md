@@ -69,7 +69,7 @@ python C:/telemac/scripts/python3/run_telfile.py alter old.slf corrected.slf --d
 
 ## Worked example with the Atlantic and regional meshes
 
-Run these PowerShell commands from the folder containing `era5.py`, `NorthAtlantic_Sphere.slf`, and `Regional_UTM.slf`. Both cases use hourly ERA5 wind and pressure from **20 December 2016 00:00 UTC through 28 December 2016 00:00 UTC**, inclusive (193 records). The download bounds include a margin around each mesh so all nodes fall inside the ERA5 interpolation grid.
+Run these PowerShell commands from the repository root, where `era5.py` is located. The two mesh files are in `examples/`. Both cases use hourly ERA5 wind and pressure from **20 December 2016 00:00 UTC through 28 December 2016 00:00 UTC**, inclusive (193 records). The download bounds include a margin around each mesh so all nodes fall inside the ERA5 interpolation grid.
 
 ### TOMAWAC wind forcing on NorthAtlantic_Sphere.slf
 
@@ -77,7 +77,7 @@ The mesh spans 75°W to 10°E and 9°N to 70°N. The Selafin output keeps the me
 
 ```powershell
 python era5.py download --kind wind --start 2016-12-20T00:00Z --end 2016-12-28T00:00Z --area 71 -76 8 11 --output data/atlantic
-python era5.py selafin data/atlantic/raw data/atlantic/selafin --mesh NorthAtlantic_Sphere.slf --simulation tomawac
+python era5.py selafin data/atlantic/raw data/atlantic/selafin --mesh examples/NorthAtlantic_Sphere.slf --simulation tomawac
 ```
 
 ### Flow forcing on Regional_UTM.slf
@@ -86,7 +86,7 @@ The example uses WGS 84 / UTM zone 30N, consistent with the regional Shetland se
 
 ```powershell
 python era5.py download --kind wind --start 2016-12-20T00:00Z --end 2016-12-28T00:00Z --area 61.5 -6.5 57.5 2 --output data/regional
-python era5.py selafin data/regional/raw data/regional/selafin --mesh Regional_UTM.slf --utm-zone 30N --simulation tidal
+python era5.py selafin data/regional/raw data/regional/selafin --mesh examples/Regional_UTM.slf --utm-zone 30N --simulation tidal
 ```
 
 Each case writes `wind_20161220T00_20161228T00.slf` in its own `selafin` directory. These examples prepare atmospheric forcing. ERA5 wave height, period, and direction are a separate product available through `--kind wave`.
