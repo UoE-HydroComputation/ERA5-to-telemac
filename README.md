@@ -37,7 +37,7 @@ python era5.py selafin data/raw data/selafin --simulation tidal
 Pass a CDS ZIP or NetCDF file and an output `.slf`, or pass input and output directories. Conversion stages temporary NetCDF-3 for compatibility with the legacy TELEMAC ECMWF reader, which supports NetCDF-3 only. The first NetCDF timestamp becomes the Selafin start time in UTC.
 
 - Coordinates default to longitude and latitude. Use `--utm-zone 30N` or another zone with an explicit hemisphere. With `--mesh`, interpolation is onto a 2D triangular Selafin mesh in the selected CRS. Download an area large enough to cover its nodes. Wind components retain their ERA5 eastward and northward values under either coordinate option.
-- `--simulation tomawac` writes `WIND ALONG X`, `WIND ALONG Y`, and `PATM`. `--simulation tidal` (default) writes `WINDX`, `WINDY`, and `PATM`. These are TELEMAC 9 names, padded to 16 characters. Wave data writes `WAVE HEIGHT`, `WAVE PERIOD`, and `WAVE DIRECTION`.
+- `--simulation wave` writes `WIND ALONG X`, `WIND ALONG Y`, and `PATM`. `--simulation tidal` (default) writes `WINDX`, `WINDY`, and `PATM`. These are TELEMAC 9 names, padded to 16 characters. Wave data writes `WAVE HEIGHT`, `WAVE PERIOD`, and `WAVE DIRECTION`.
 - Single-precision `SERAFIN` is the default for Blue Kenue. Use `--precision double` for `SERAFIND`. Missing values stop conversion by default. Use `--missing nan` to preserve gaps.
 
 To save a NetCDF-3 file separately, run `python era5.py nc3 existing_waves.zip waves.nc --kind wave`.
@@ -50,7 +50,7 @@ Both examples prepare hourly wind and pressure forcing for **20–28 December 20
 
 ```powershell
 python era5.py download --kind wind --start 2016-12-20T00:00Z --end 2016-12-28T00:00Z --area 71 -76 8 11 --output data/atlantic
-python era5.py selafin data/atlantic/raw data/atlantic/selafin --mesh examples/NorthAtlantic_Sphere.slf --simulation tomawac
+python era5.py selafin data/atlantic/raw data/atlantic/selafin --mesh examples/NorthAtlantic_Sphere.slf --simulation wave
 ```
 
 ### Regional tidal-flow mesh in WGS 84 / UTM zone 30N

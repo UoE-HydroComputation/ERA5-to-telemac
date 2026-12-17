@@ -194,7 +194,8 @@ def main():
     slf.add_argument("source", type=Path, help="CDS ZIP, NetCDF file, or directory of these files")
     slf.add_argument("output", type=Path, help="Output file or directory, matching the input")
     slf.add_argument("--kind", choices=FIELDS, help="Infer from variables by default")
-    slf.add_argument("--simulation", choices=["tidal", "tomawac"], default="tidal",
+    slf.add_argument("--simulation", type=lambda value: "wave" if value == "tomawac" else value,
+                     choices=["tidal", "wave"], default="tidal",
                      help="TELEMAC 9 wind variable names (default: tidal)")
     slf.add_argument("--precision", choices=["single", "double"], default="single",
                      help="Selafin precision (default: single, for Blue Kenue compatibility)")
