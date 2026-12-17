@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+data/
+*.nc
+*.nc4
+*.zip
+*.slf
